@@ -32,11 +32,11 @@ parse COCO into LDF (Luxonis-internal dataset representation format).
 
 ## 2. Download the models and prepare COCO
 
-Run the setup script from the repository root. `--with fiftyone` adds FiftyOne
-for this command:
+Run the setup script from the repository root. `--group quickstart` installs
+FiftyOne and its dependencies at the versions recorded in `uv.lock`:
 
 ```bash
-uv run --locked --no-dev --with fiftyone bash examples/quickstart/setup.sh
+uv run --locked --no-dev --group quickstart bash examples/quickstart/setup.sh
 ```
 
 The script downloads the `R2 COCO 512x384` ONNX and RVC4 NNArchives from the
@@ -51,7 +51,7 @@ to download 800 training, 100 validation, and 100 test images. It stores the
 download under `.cache/quickstart/fiftyone/`, then runs:
 
 ```bash
-uv run --no-dev luxonis_ml data parse --delete .cache/quickstart/fiftyone/coco-2017 \
+uv run --locked --no-dev luxonis_ml data parse --delete .cache/quickstart/fiftyone/coco-2017 \
     --name quickstartcoco \
     --train 800 --val 100 --test 100
 ```
@@ -63,7 +63,7 @@ To store the FiftyOne download elsewhere, set `QUICKSTART_DATA_DIR` to a clean
 directory:
 
 ```bash
-QUICKSTART_DATA_DIR=/path/to/fiftyone uv run --locked --no-dev --with fiftyone bash examples/quickstart/setup.sh
+QUICKSTART_DATA_DIR=/path/to/fiftyone uv run --locked --no-dev --group quickstart bash examples/quickstart/setup.sh
 ```
 
 ## 3. Evaluate with ONNX Runtime
@@ -72,7 +72,7 @@ QUICKSTART_DATA_DIR=/path/to/fiftyone uv run --locked --no-dev --with fiftyone b
 preprocessing and YOLO parser metadata. Run:
 
 ```bash
-uv run --no-dev luxonis_eval eval --config examples/quickstart/onnx_config.yaml
+uv run --locked --no-dev luxonis_eval eval --config examples/quickstart/onnx_config.yaml
 ```
 
 No Luxonis device is required. The command uses ONNX Runtime's CPU execution
@@ -86,7 +86,7 @@ If an RVC4 device is connected, use the dedicated device configuration. It
 selects the DepthAI engine and `yolov6.rvc4.tar`:
 
 ```bash
-uv run --no-dev luxonis_eval eval --config examples/quickstart/rvc4_config.yaml
+uv run --locked --no-dev luxonis_eval eval --config examples/quickstart/rvc4_config.yaml
 ```
 
 DepthAI discovers a connected device automatically. To select a network

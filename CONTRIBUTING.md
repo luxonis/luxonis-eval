@@ -18,6 +18,13 @@ This creates `.venv` and installs the project in editable mode. The default
 Use `uv run` to run commands in this environment, or activate it with
 `source .venv/bin/activate` to call the CLI directly.
 
+The optional `quickstart` dependency group locks FiftyOne and its dependencies
+for dataset preparation. Run the example setup with:
+
+```bash
+uv run --locked --no-dev --group quickstart bash examples/quickstart/setup.sh
+```
+
 ## Tests and hooks
 
 Run the local metric tests:

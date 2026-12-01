@@ -33,6 +33,7 @@ dependencies = [
 
 [dependency-groups]
 lint = ["prek~=0.4"]
+quickstart = ["fiftyone~=1.22"]
 dev = [
   { include-group = "lint" },
   "luxonis-ml[gcs]~=0.10.0",
