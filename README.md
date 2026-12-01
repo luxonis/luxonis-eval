@@ -41,25 +41,17 @@ The framework follows a registry-based architecture: each pluggable component (e
 
 ## 🚀 Quick Start
 
-Get started with `LuxonisEval` in a few steps:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and make
+sure `wget` is available on your `PATH`. From the repository root, run these
+two commands in order. `uv run` installs the project dependencies automatically.
 
-1. **Install the project from source**
+```bash
+# Download the models and prepare 1,000 COCO images with FiftyOne.
+uv run --locked --no-dev --with fiftyone bash examples/quickstart/setup.sh
 
-   ```bash
-   uv sync --locked --no-dev
-   ```
-
-2. **Download the models and prepare 1,000 COCO images with FiftyOne**
-
-   ```bash
-   uv run --locked --no-dev --with fiftyone bash examples/quickstart/setup.sh
-   ```
-
-3. **Run the evaluation**
-
-   ```bash
-   uv run --locked --no-dev luxonis_eval eval --config examples/quickstart/onnx_config.yaml
-   ```
+# Evaluate the ONNX model using the prepared dataset.
+uv run --locked --no-dev luxonis_eval eval --config examples/quickstart/onnx_config.yaml
+```
 
 This quickstart evaluates a YOLOv6 NNArchive from
 [models.luxonis.com](https://models.luxonis.com/luxonis/yolov6-nano/aim_RFFiRGVUcFAVE894kxRbRm?backTo=%2F)
