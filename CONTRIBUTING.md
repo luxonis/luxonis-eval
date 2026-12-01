@@ -2,6 +2,7 @@
 
 ## Development setup
 
+The project environment and Python pre-commit hooks use Python 3.12.
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
 from the repository root:
 

@@ -101,7 +101,7 @@ model placement, dataset parsing, visualization, and device instructions, see
 
 ## 🛠️ Installation
 
-`LuxonisEval` requires **Python 3.10** or higher. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage the project environment.
+`LuxonisEval` requires **Python 3.12** or higher. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage the project environment.
 
 **Install from source**:
 
