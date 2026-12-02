@@ -95,6 +95,9 @@ model placement, dataset parsing, visualization, and device instructions, see
 
 `LuxonisEval` requires **Python 3.12** or higher. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage the project environment.
 
+On macOS, **Apple Silicon (arm64) is required**. Intel (x86_64) Macs are not
+supported by the locked PyTorch and ONNX Runtime dependencies.
+
 **Install from source**:
 
 ```bash
