@@ -41,26 +41,17 @@ The framework follows a registry-based architecture: each pluggable component (e
 
 ## 🚀 Quick Start
 
-Get started with `LuxonisEval` in a few steps:
+Install [uv](https://docs.astral.sh/uv/getting-started/installation/) and make
+sure `wget` is available on your `PATH`. From the repository root, run these
+two commands in order. `uv run` installs the project dependencies automatically.
 
-1. **Install the project from source**
+```bash
+# Download the models and prepare 1,000 COCO images with FiftyOne.
+uv run --locked --no-dev --group quickstart bash examples/quickstart/setup.sh
 
-   ```bash
-   pip install .
-   ```
-
-2. **Install FiftyOne, then download the models and prepare 1,000 COCO images**
-
-   ```bash
-   pip install fiftyone
-   bash examples/quickstart/setup.sh
-   ```
-
-3. **Run the evaluation**
-
-   ```bash
-   luxonis_eval eval --config examples/quickstart/onnx_config.yaml
-   ```
+# Evaluate the ONNX model using the prepared dataset.
+uv run --locked --no-dev luxonis_eval eval --config examples/quickstart/onnx_config.yaml
+```
 
 This quickstart evaluates a YOLOv6 NNArchive from
 [models.luxonis.com](https://models.luxonis.com/luxonis/yolov6-nano/aim_RFFiRGVUcFAVE894kxRbRm?backTo=%2F)
@@ -102,21 +93,33 @@ model placement, dataset parsing, visualization, and device instructions, see
 
 ## 🛠️ Installation
 
-`LuxonisEval` requires **Python 3.10** or higher. We recommend using a virtual environment to keep dependencies isolated.
+`LuxonisEval` requires **Python 3.12** or higher. Install [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage the project environment.
+
+On macOS, **Apple Silicon (arm64) is required**. Intel (x86_64) Macs are not
+supported by the locked PyTorch and ONNX Runtime dependencies.
 
 **Install from source**:
+
+```bash
+uv sync --locked --no-dev
+```
+
+Run the CLI with `uv run --no-dev luxonis_eval ...`.
+
+**Developer install**:
+
+```bash
+uv sync --locked
+uv run prek install
+```
+
+**Install with pip** (pip 23.3 or newer):
 
 ```bash
 pip install .
 ```
 
-This installs the `luxonis_eval` CLI in your environment.
-
-**Developer install**:
-
-```bash
-pip install -e ".[dev]"
-```
+See [Contributing](CONTRIBUTING.md) for tests, dependency updates, and locked pip installs.
 
 <a name="usage"></a>
 
