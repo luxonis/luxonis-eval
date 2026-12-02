@@ -53,9 +53,6 @@ uv run --locked --no-dev --group quickstart bash examples/quickstart/setup.sh
 uv run --locked --no-dev luxonis_eval eval --config examples/quickstart/onnx_config.yaml
 ```
 
-The `quickstart` dependency group installs the FiftyOne version recorded in
-`uv.lock` to prepare the dataset.
-
 This quickstart evaluates a YOLOv6 NNArchive from
 [models.luxonis.com](https://models.luxonis.com/luxonis/yolov6-nano/aim_RFFiRGVUcFAVE894kxRbRm?backTo=%2F)
 with `ONNX Runtime` on CPU and does not require Luxonis hardware. If you have
