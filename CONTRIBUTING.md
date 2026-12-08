@@ -2,7 +2,6 @@
 
 ## Development setup
 
-The project environment and Python pre-commit hooks use Python 3.12.
 Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
 from the repository root:
 
@@ -12,7 +11,7 @@ uv run prek install
 ```
 
 This creates `.venv` and installs the project in editable mode. The default
-`dev` dependency group includes pytest, GCS support for regression tests, and
+`dev` dependency group includes pytest, GCS support, and
 [prek](https://prek.j178.dev/) for the pre-commit hooks.
 
 Use `uv run` to run commands in this environment, or activate it with

@@ -1,6 +1,8 @@
 """This module implements a metaclass for automatic registration of
 classes."""
 
+from typing import TypeVar
+
 from luxonis_ml.data.loaders import LuxonisLoader
 from luxonis_ml.utils.registry import Registry
 
@@ -24,10 +26,10 @@ PARSERS_REGISTRY: Registry[type["lxeval.BaseParser"]] = Registry(
 
 DATALOADERS_REGISTRY.register(module=LuxonisLoader)  # type: ignore
 
+T = TypeVar("T")
 
-def from_registry[T](
-    registry: Registry[type[T]], key: str, *args, **kwargs
-) -> T:
+
+def from_registry(registry: Registry[type[T]], key: str, *args, **kwargs) -> T:
     """Get an instance of the class registered under the given key.
 
     Parameters
