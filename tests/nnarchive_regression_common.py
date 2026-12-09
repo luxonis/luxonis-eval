@@ -34,6 +34,8 @@ CASES = [
     RegressionCase(
         name="semantic_segmentation_squares_explicit_background_ldf_native_empty_task"
     ),
+    RegressionCase(name="semantic_segmentation_miou_dice_background_included"),
+    RegressionCase(name="semantic_segmentation_miou_dice_background_excluded"),
 ]
 
 EVAL_CONFIG_NAMES = {
